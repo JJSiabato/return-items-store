@@ -1,0 +1,18 @@
+{
+  "vendor": "blacksipqa",
+  "name": "items-return",
+  "version": "0.0.0",
+  "builders": {
+    "react": "3.x",
+    "store": "0.x",
+    "docs": "0.x"
+  },
+  "scripts": {
+    "postreleasy": "vtex publish --verbose"
+  },
+  "dependencies": {
+    "vtex.my-account-commons": "1.x",
+    "vtex.my-account": "1.x"
+  },
+  "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
+}
