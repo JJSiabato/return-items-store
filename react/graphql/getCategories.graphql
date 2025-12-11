@@ -1,0 +1,9 @@
+query GetCategories($term: String!, $page: Int!, $pageSize: Int!){
+  categories(term:$term, page:$page, pageSize:$pageSize)
+  @context(provider: "vtex.catalog-graphql") {
+    items{
+      id
+      name
+    }
+  }
+}

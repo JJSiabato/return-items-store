@@ -12,7 +12,10 @@
   },
   "dependencies": {
     "vtex.my-account-commons": "1.x",
-    "vtex.my-account": "1.x"
+    "vtex.my-account": "1.x",
+    "vtex.session-client": "1.x",
+    "vtex.catalog-graphql": "1.x",
+    "vtex.store-graphql": "2.x"
   },
   "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
 }
