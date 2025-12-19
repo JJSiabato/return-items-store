@@ -1,37 +1,46 @@
 import * as React from "react"
-import { useQuery, useMutation } from "react-apollo"
-import GetCategories from "./graphql/getCategories.graphql"
-import CreateDocument from "./graphql/createDocument.graphql"
+import GetCategories from './graphql/getCategories.graphql'
+import { useQuery, useMutation } from 'react-apollo'
+import createDocument from './graphql/createDocument.graphql'
 
 
 const ItemsReturn = () => {
-  const { data } = useQuery(GetCategories, {
-    variables: { term: "", page: 1, pageSize: 10 }
-  })
+  const [sendDocument, setSendDocument] = React.useState<string>("")
+  const [createDocumentMutation] = useMutation(createDocument)
+  const { data, loading, error } = useQuery(GetCategories,
+    {
+      variables: { term: "", page: 1, pageSize: 100, active: true },
+    }
+  )
 
-  const [createDocument] = useMutation(CreateDocument)
-
-  const handleCreateDocument = async () => {
-    const response = await createDocument({
+  const handleCreateDocument = () => {
+    createDocumentMutation({
       variables: {
         acronym: "BS",
         document: {
           fields: [
-            { key: "cupo", value: "15" },
-            { key: "email", value: "test2@test.com" }
+            { key: "cupo", value: "123" },
+            { key: "email", value: "black.sip2@gmail.com" }
           ]
         }
       }
+    }).then(() => {
+      setSendDocument("Document sent")
+    }).catch((error) => {
+      setSendDocument("Error: " + error.message)
     })
-    console.log(response)
   }
 
-  return (
-    <div> 
-      <p>{data && JSON.stringify(data)}</p>    
-      <button onClick={handleCreateDocument}>Create Document</button>
-    </div>
+  if (loading) return <p>Loading...</p>
+  if (error) return <p>Error: {error.message}</p>
 
+  return (
+    <div>
+      <h1>{data.categories.items[0].name}</h1>
+      <h2>{data.categories.items[0].id}</h2>
+      <button onClick={handleCreateDocument}>Create Document</button>
+      {sendDocument && <p>{sendDocument}</p>}
+    </div>
   )
 }
 

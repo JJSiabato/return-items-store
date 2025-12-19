@@ -4,5 +4,9 @@
     },
     "my-account-page.items-return": {
         "component": "ItemsReturnPage"
+    },
+
+    "returniverse-cta": {
+        "component": "ReturniverseCta"
     }
 }
